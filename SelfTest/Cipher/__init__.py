@@ -43,6 +43,7 @@ def make_testsuite():
     import test_DES;      ts.addTest(test_DES.make_testsuite())
     import test_IDEA;     ts.addTest(test_IDEA.make_testsuite())
     import test_RC5;      ts.addTest(test_RC5.make_testsuite())
+    import test_XOR;      ts.addTest(test_XOR.make_testsuite())
     return ts
 
 if __name__ == '__main__':
