@@ -40,6 +40,7 @@ def make_testsuite():
     ts = unittest.TestSuite()
     import Hash ; ts.addTest(Hash.make_testsuite())
     import Cipher ; ts.addTest(Cipher.make_testsuite())
+    import Util ; ts.addTest(Util.make_testsuite())
     return ts
 
 if __name__ == '__main__':
