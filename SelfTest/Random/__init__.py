@@ -32,6 +32,7 @@ __revision__ = "$Id$"
 
 def get_tests():
     tests = []
+    import Fortuna;             tests += Fortuna.get_tests()
     import OSRNG;               tests += OSRNG.get_tests()
     import test_random;         tests += test_random.get_tests()
     import test_rpoolcompat;    tests += test_rpoolcompat.get_tests()
