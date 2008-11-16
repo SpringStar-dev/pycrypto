@@ -31,7 +31,7 @@
 #include "Python.h"
 
 typedef struct {
-    PyObject_HEAD;
+    PyObject_HEAD
     PyStringObject *prefix;     /* Prefix (useful for a nonce) */
     PyStringObject *suffix;     /* Suffix (useful for a nonce) */
     uint8_t *val;       /* Buffer for our output string */
