@@ -24,17 +24,30 @@ __revision__ = "$Id$"
 
 __all__ = ['new', 'digest_size']
 
+from Crypto.Util.wrapper import Wrapper
+
+# The OID for SHA-1 is:
+#
+# id-sha1    OBJECT IDENTIFIER ::= {
+#          iso(1) identified-organization(3) oiw(14) secsig(3)
+#          algorithms(2) 26
+#      }
+oid = '\x06\x05\x2b\x0e\x03\x02\x1a'
+
+def new(data=""):
+    obj = Wrapper(hashFactory, data)
+    obj.oid = oid
+    return obj
+
 try:
-    # The md5 module is deprecated in Python 2.6, so use hashlib when possible.
+    # The sha module is deprecated in Python 2.6, so use hashlib when possible.
     import hashlib
-    def new(data=""):
-        return hashlib.sha1(data)
+    hashFactory = hashlib.sha1
     digest_size = new().digest_size
 
 except ImportError:
-    from sha import *
     import sha
+    hashFactory = sha
     if hasattr(sha, 'digestsize'):
-        digest_size = digestsize
-        del digestsize
-    del sha
+        digest_size = sha.digestsize
+
