@@ -52,3 +52,4 @@ except ImportError:
     hashFactory = sha
 
 digest_size = 20
+block_size = 64
