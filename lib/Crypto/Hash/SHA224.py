@@ -43,9 +43,13 @@ def new(data=""):
         obj.digest_size = digest_size
     return obj
 
-# TOFIX: This code will not work for python<2.5
-import hashlib
-hashFactory = hashlib.sha224
+try:
+    import hashlib
+    hashFactory = hashlib.sha224
+
+except ImportError:
+    from Crypto.Hash import _SHA224
+    hashFactory = _SHA224
 
 digest_size = 28
 block_size = 64
